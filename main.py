@@ -12,19 +12,24 @@ ENTRY = "Bitcoin crosses $200,000 in 2027, and the last 'it's a bubble' headline
 OUTPUT_NAME = "entry.txt"
 
 
-def check_gate(text):
-    """Return True only if text passes the competition gate."""
+def validate(text):
+    """Check the entry against the competition gate, step by step."""
     if not isinstance(text, str):
         return False
-    if not (1 <= len(text) <= 200):
+    if len(text) < 1 or len(text) > 200:
         return False
-    if not text.strip():
+    if text.strip() == "":
         return False
     try:
         text.encode("utf-8")
     except UnicodeEncodeError:
         return False
     return True
+
+
+def check_gate(text):
+    """Gate wrapper: a text is valid exactly when validate() accepts it."""
+    return validate(text)
 
 
 def output_path():
